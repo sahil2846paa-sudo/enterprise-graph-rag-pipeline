@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+streamlit
+python-dotenv      
+pydantic
+pydantic-settings
+neo4j
+pinecone
+google-generativeai
+langchain
+langchain-community
+langchain-google-genai
+sentence-transformers

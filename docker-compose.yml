@@ -1,0 +1,30 @@
+﻿services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: graph_rag_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=
+      - PINECONE_API_KEY=
+      - PINECONE_HOST=
+    volumes:
+      - .:/app
+    restart: always
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    container_name: graph_rag_frontend
+    ports:
+      - "8501:8501"
+    environment:
+      - BACKEND_URL=http://backend:8000
+    depends_on:
+      - backend
+    volumes:
+      - .:/app
+    restart: always
